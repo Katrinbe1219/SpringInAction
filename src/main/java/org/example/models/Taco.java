@@ -3,14 +3,16 @@ package org.example.models;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.relational.core.mapping.Table;
 
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
 @Data
+@Table //  no need to specify
 public class Taco {
-
+    @Id
     private Long id;
     private Date createdAT = new Date();
 
