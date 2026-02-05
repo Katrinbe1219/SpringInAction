@@ -11,7 +11,6 @@ import org.springframework.ui.Model;
 import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -72,11 +71,14 @@ public class  DesignTacoController{
             @Valid Taco taco,
             Errors errors,
             @ModelAttribute TacoOrder tacoOrder){
-
         if (errors.hasErrors()){
+            // если оставлять код, как в прошлые разы, то будут выходить ошибки из-за того,
+            // что rejected value [TMTO,SLSA,SRCR]; - вот что берет spring из это штуки
+            System.out.println(taco);
             System.out.println(errors.getAllErrors());
             return "design";
         }
+
         tacoOrder.addTaco(taco);
         log.info("Processing taco: {}", taco);
         return "redirect:/orders/current";
