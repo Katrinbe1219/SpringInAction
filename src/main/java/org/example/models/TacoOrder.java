@@ -43,6 +43,9 @@ public class TacoOrder implements Serializable {
     @OneToMany(cascade = CascadeType.ALL)
     List<Taco> tacos = new ArrayList<>();
 
+    @ManyToOne
+    private User user;
+
     public void addTaco(Taco taco){
         this.tacos.add(taco);
     }

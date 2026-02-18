@@ -1,0 +1,26 @@
+!DOCTYPE html>
+<html xmlns="http:/ /www.w3.org/1999/xhtml"
+      xmlns:th="http:/ /www.thymeleaf.org">
+    <head>
+        <title>Taco Cloud</title>
+        <link rel="stylesheet" th:href="@{/styles.css}" />
+    </head>
+
+    <body>
+        <div th:if="${error}">
+            Unable to login. CHeck your username and password
+        </div>
+
+        <p>New here? Click <a th:href="@{/register}">here</a></p>
+
+        <form method="POST" th:action="@{/login}" id="loginForm">
+            <label for="username">Username:</label>
+            <input name="username" id="username" type="text"/>
+
+            <label for="password">Password:</label>
+            <input name="password" id="password" type="text"/>
+
+            <input type="submit" value="Login"/>
+        </form>
+    </body>
+</html>
