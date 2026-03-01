@@ -13,6 +13,13 @@
     <groupId>org.example</groupId>
     <artifactId>springInAction</artifactId>
     <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <modules>
+        <module>authorizationServer</module>
+        <module>clientServer</module>
+        <module>resourceModule</module>
+
+    </modules>
 
     <properties>
         <maven.compiler.source>23</maven.compiler.source>
@@ -22,18 +29,20 @@
 
 
     <dependencies>
-
+<!--скопировано-->
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-starter-thymeleaf</artifactId>
             </dependency>
 
+<!--        перекопировано-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
         <dependency>
+        <!-- может перезапускать-->
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-devtools</artifactId>
             <scope>runtime</scope>
@@ -52,6 +61,7 @@
             </exclusions>
         </dependency>
 
+<!--        перекопировано-->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
@@ -60,32 +70,36 @@
             <optional>true</optional>
         </dependency>
 
+<!--        перекопировано-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
 
+<!--        перекопировано-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
 
+<!--      перекопировано  -->
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
             <scope>runtime</scope>
         </dependency>
 
+<!--        перекопировано-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-security</artifactId>
         </dependency>
 
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-hateoas</artifactId>
-            <version>2.6.4</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.boot</groupId>-->
+<!--            <artifactId>spring-boot-starter-hateoas</artifactId>-->
+<!--            <version>2.6.4</version>-->
+<!--        </dependency>-->
 
 <!--        <dependency>-->
 <!--            <groupId>org.springframework.boot</groupId>-->
@@ -96,7 +110,7 @@
 <!--            <groupId>org.springframework.boot</groupId>-->
 <!--            <artifactId>spring-boot-starter-oauth2-client</artifactId>-->
 <!--        </dependency>-->
-<!--        к этому еще надо добавлять реалищацию бина
+<!--        к этому еще надо добавлять реализацию бина
  Method filterChainTwo in org.example.security.SecurityConfig required a bean of type
  'org.springframework.security.oauth2.client.registration.ClientRegistrationRepository' that could not be found.
 -->
